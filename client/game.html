@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#18003c">
+  <meta name="description" content="Greedy Cat">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <link rel="stylesheet" href="/src/game-v24.css">
+  <title>Greedy Cat | greday cat</title>
+</head>
+<body>
+  <main id="app" class="app">
+    <header class="topbar">
+      <button id="dailyCoinsButton" class="top-action coin-action" type="button" aria-label="الكوبونات" title="الكوبونات">
+        <img src="/assets/coin.svg" alt=""><span>GC</span>
+      </button>
+
+      <label class="round-center">
+        <span>رقم الجولة</span>
+        <input id="roundInput" type="number" inputmode="numeric" min="1" step="1" value="761895" aria-label="رقم الجولة" readonly>
+      </label>
+
+      <button id="installAppButton" class="top-action install-action" type="button" aria-label="تثبيت التطبيق" title="تثبيت التطبيق">
+        <img src="/assets/icon-192.png" alt=""><span>↓</span>
+      </button>
+    </header>
+
+    <section class="stage">
+      <div class="stage-glow stage-glow-a"></div>
+      <div class="stage-glow stage-glow-b"></div>
+
+      <section class="wheel-wrap" aria-label="العجلة">
+        <div class="fixed-wheel">
+          <div class="wheel-rim"></div>
+          <div class="wheel-spokes"></div>
+          <div class="wheel-lights" aria-hidden="true"></div>
+          <div id="selectorArm" class="selector-arm" aria-hidden="true"><span></span></div>
+
+          <button class="pod pod-0" data-index="0" type="button" aria-label="كتكوت 45 ضعف">
+            <span class="pod-face"><span class="symbol-window"><img src="/assets/symbol-chick.png" alt=""></span><b>45 ضعف</b><output class="bet-total" data-bet-total="0">0</output></span>
+          </button>
+          <button class="pod pod-1" data-index="1" type="button" aria-label="طماطم 5 أضعاف">
+            <span class="pod-face"><span class="symbol-window"><img src="/assets/symbol-tomato.png" alt=""></span><b>5 أضعاف</b><output class="bet-total" data-bet-total="1">0</output></span>
+          </button>
+          <button class="pod pod-2" data-index="2" type="button" aria-label="بقرة 15 ضعف">
+            <span class="pod-face"><span class="symbol-window"><img src="/assets/symbol-cow.png" alt=""></span><b>15 ضعف</b><output class="bet-total" data-bet-total="2">0</output></span>
+          </button>
+          <button class="pod pod-3" data-index="3" type="button" aria-label="فلفل 5 أضعاف">
+            <span class="pod-face"><span class="symbol-window"><img src="/assets/symbol-pepper.png" alt=""></span><b>5 أضعاف</b><output class="bet-total" data-bet-total="3">0</output></span>
+          </button>
+          <button class="pod pod-4" data-index="4" type="button" aria-label="سمكة 25 ضعف">
+            <span class="pod-face"><span class="symbol-window"><img src="/assets/symbol-fish.png" alt=""></span><b>25 ضعف</b><output class="bet-total" data-bet-total="4">0</output></span>
+          </button>
+          <button class="pod pod-5" data-index="5" type="button" aria-label="جزر 5 أضعاف">
+            <span class="pod-face"><span class="symbol-window"><img src="/assets/symbol-carrot.png" alt=""></span><b>5 أضعاف</b><output class="bet-total" data-bet-total="5">0</output></span>
+          </button>
+          <button class="pod pod-6" data-index="6" type="button" aria-label="جمبري 10 أضعاف">
+            <span class="pod-face"><span class="symbol-window"><img src="/assets/symbol-shrimp.png" alt=""></span><b>10 أضعاف</b><output class="bet-total" data-bet-total="6">0</output></span>
+          </button>
+          <button class="pod pod-7" data-index="7" type="button" aria-label="ذرة 5 أضعاف">
+            <span class="pod-face"><span class="symbol-window"><img src="/assets/symbol-corn.png" alt=""></span><b>5 أضعاف</b><output class="bet-total" data-bet-total="7">0</output></span>
+          </button>
+
+          <div class="hub">
+            <img class="hub-art" src="/assets/hub-art.png" alt="">
+            <div class="hub-copy"><span id="phaseLabel">حدد الوقت</span><strong id="timer">13s</strong></div>
+          </div>
+        </div>
+
+        <div id="saladBadge" class="special-badge special-salad" data-special="salad" aria-label="السلطة">
+          <img src="/assets/special-salad.png" alt=""><span>السلطة</span>
+        </div>
+        <div id="pizzaBadge" class="special-badge special-pizza" data-special="pizza" aria-label="البيتزا">
+          <img src="/assets/special-pizza.png" alt=""><span>البيتزا</span>
+        </div>
+      </section>
+
+      <section class="bet-panel" aria-label="الرهان">
+        <div class="auto-row">
+          <button id="autoSettingsButton" class="auto-settings-button" type="button">وضع الرهان التلقائي (متابعة الجولة السابقة)</button>
+          <label class="switch" aria-label="تشغيل الرهان التلقائي">
+            <input id="autoToggle" type="checkbox"><span></span>
+          </label>
+        </div>
+
+        <div class="chips">
+          <button class="chip" data-value="500" type="button"><span class="coin-stack"><img src="/assets/coin.svg" alt=""></span><b>500</b></button>
+          <button class="chip" data-value="3000" type="button"><span class="coin-stack"><img src="/assets/coin.svg" alt=""><img src="/assets/coin.svg" alt=""></span><b>3000</b></button>
+          <button class="chip active" data-value="30000" type="button"><span class="coin-stack"><img src="/assets/coin.svg" alt=""><img src="/assets/coin.svg" alt=""><img src="/assets/coin.svg" alt=""></span><b>30000</b></button>
+          <button class="chip" data-value="100000" type="button"><span class="coin-stack"><img src="/assets/coin.svg" alt=""><img src="/assets/coin.svg" alt=""></span><b>100000</b></button>
+          <button class="chip" data-value="200000" type="button"><span class="coin-stack"><img src="/assets/coin.svg" alt=""><img src="/assets/coin.svg" alt=""><img src="/assets/coin.svg" alt=""></span><b>200000</b></button>
+          <button class="chip" data-value="300000" type="button"><span class="coin-stack"><img src="/assets/coin.svg" alt=""><img src="/assets/coin.svg" alt=""><img src="/assets/coin.svg" alt=""></span><b>300000</b></button>
+          <button id="repeatAutoBetButton" class="repeat-auto-bet" type="button" aria-label="مضاعفة الرهان التلقائي السابق">
+            <span class="repeat-auto-icon" aria-hidden="true">↻</span><b>وضع رهان</b>
+          </button>
+        </div>
+      </section>
+
+      <section class="summary">
+        <div class="summary-box"><span>فائز اليوم</span><strong id="todayProfit">0</strong></div>
+        <button id="historyButton" class="summary-box history-button" type="button"><span>سجلي</span><strong id="historyCount">0</strong></button>
+        <div id="balanceBox" class="summary-box"><span>العملات المتبقية</span><strong><b id="balanceValue">0</b><img src="/assets/coin.svg" alt=""></strong></div>
+      </section>
+
+      <section class="result-panel">
+        <b>النتيجة:</b>
+        <div id="resultStrip" class="result-strip" aria-label="آخر النتائج"></div>
+      </section>
+    </section>
+
+    <section id="resultPopup" class="result-popup" aria-hidden="true" aria-live="assertive">
+      <div class="result-popup-card">
+        <div class="popup-countdown" aria-label="الوقت المتبقي"><strong id="resultPopupCountdown">5</strong><span>ثانية</span></div>
+        <img id="resultPopupImage" class="popup-winner-image" src="/assets/result-chick.png" alt="صورة نتيجة الجولة">
+        <h2 class="popup-title">نتيجة الجولة <b id="resultPopupRound">761895</b></h2>
+
+        <div class="popup-data-table" role="table" aria-label="ملخص نتيجة الجولة">
+          <div class="popup-data-row" role="row">
+            <span role="cell">إجمالي الرهان</span>
+            <b id="resultPopupBet" role="cell">0</b>
+          </div>
+          <div class="popup-data-row popup-data-win" role="row"><span role="cell">إجمالي الفوز</span><b id="resultPopupWin" role="cell">0</b></div>
+          <div class="popup-data-row" role="row"><span role="cell">الحالة</span><b id="resultPopupStatus" role="cell">لم يشارك</b></div>
+          <div class="popup-data-row" role="row"><span role="cell">اختياراتك</span><b id="resultPopupChoices" role="cell">—</b></div>
+          <div class="popup-data-row" role="row"><span role="cell">الرصيد بعد التسوية</span><b id="resultPopupBalance" role="cell">0</b></div>
+        </div><button id="closeResultPopup" class="primary-button" type="button">إغلاق</button>
+      </div>
+    </section>
+
+    <dialog id="dailyCoinsDialog" class="modal daily-coins-dialog">
+      <div class="modal-card compact-modal-card">
+        <header><button id="closeDailyCoinsDialog" type="button" aria-label="إغلاق">×</button><h2>إضافة الكوينزات</h2></header>
+        <section class="daily-reward-card"><span>رصيدك الحالي</span><strong id="couponBalancePreview">0 كوينز</strong><p>استخدم رمز كوبون صالح لإضافة الكوينز إلى حسابك.</p></section>
+        <span id="dailyRewardCountdown" hidden></span>
+        <button id="openCouponDialogButton" class="primary-button coupon-open-button" type="button">استخدام رمز كوبون</button>
+      </div>
+    </dialog>
+
+    <dialog id="couponDialog" class="modal coupon-dialog">
+      <div class="modal-card compact-modal-card">
+        <header><button id="closeCouponDialog" type="button" aria-label="إغلاق">×</button><h2>استخدام كوبون</h2></header>
+
+        <form id="couponCodeForm" class="coupon-form" novalidate>
+          <label for="couponCodeInput">أدخل رمز الكوبون</label>
+          <input id="couponCodeInput" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="100" placeholder="GC3-XXXXX-XXXXX-XXXXX" required>
+          <button id="validateCouponButton" class="primary-button" type="submit">استخدام الكوبون</button>
+        </form>
+
+
+        <p id="couponStatus" class="coupon-status" role="status" aria-live="polite"></p>
+      </div>
+    </dialog>
+
+    <dialog id="autoDialog" class="modal auto-dialog">
+      <div class="modal-card">
+        <header><button id="closeAutoDialog" type="button" aria-label="إغلاق">×</button><h2>الرهان التلقائي</h2></header>
+        <section class="previous-bets"><h3>الرهانات التي ستتكرر في كل جولة</h3><div id="autoBetPreview" class="auto-bet-preview"></div></section>
+        <section class="auto-round-settings" aria-label="عدد جولات الرهان التلقائي">
+          <h3>اختر عدد جولات وضع الرهان</h3>
+          <div class="auto-round-stepper">
+            <button id="autoRoundsPlus" type="button" aria-label="زيادة عدد الجولات">+</button>
+            <output id="autoRoundsValue">1</output>
+            <button id="autoRoundsMinus" type="button" aria-label="تقليل عدد الجولات">−</button>
+          </div>
+          <div class="auto-round-presets">
+            <button type="button" data-auto-rounds="5">5</button>
+            <button type="button" data-auto-rounds="10">10</button>
+            <button type="button" data-auto-rounds="20">20</button>
+            <button type="button" data-auto-rounds="50">50</button>
+          </div>
+        </section>
+        <p class="auto-note">يعاد الرهان السابق في العدد المحدد من الجولات، ويتوقف تلقائيًا عند اكتمالها أو نفاد الرصيد.</p>
+        <button id="autoStartStop" class="primary-button" type="button">بدء وضع الرهان التلقائي</button>
+      </div>
+    </dialog>
+
+    <section id="historyPage" class="history-page" aria-hidden="true">
+      <header class="history-head">
+        <button id="closeHistory" type="button" aria-label="إغلاق">×</button>
+        <button id="historyPrevDay" type="button" aria-label="اليوم السابق">‹</button>
+        <label><input id="historyDate" type="date" aria-label="التاريخ"></label>
+        <button id="historyNextDay" type="button" aria-label="اليوم التالي">›</button>
+      </header>
+      <div id="historyList" class="history-list"></div>
+    </section>
+
+    <dialog id="historyDetailDialog" class="modal history-detail-dialog">
+      <div class="modal-card history-detail-card">
+        <header><button id="closeHistoryDetail" type="button" aria-label="إغلاق">×</button><h2 id="detailRoundTitle">الجولة</h2></header>
+        <div id="detailSummaryPanel" class="history-detail-summary"></div>
+        <section id="detailBetsPanel" class="detail-panel active"></section>
+      </div>
+    </dialog>
+
+    <div id="betLimitBanner" class="bet-limit-banner" role="status" aria-live="polite">يمكنك المراهنة على 6 عناصر كحد أقصى</div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script src="/coupon-shared.js"></script>
+  <script type="module" src="/src/game.js"></script>
+</body>
+</html>
